@@ -1,0 +1,41 @@
+GUIDE DE MISE À JOUR — ZÉNITH GESTION V25.2
+
+IMPORTANT
+- Cette archive reprend la base de code V25.0 (fondations RH/profils) et y ajoute les QR responsables et les exports photo.
+- Ne pas installer l'archive précédente nommée ZENITH_GESTION_V25_1_LOCAL_FIRST.zip : elle proposait des bases isolées par magasin, ce qui ne correspond pas à l'architecture centralisée demandée.
+- Cette archive ne contient pas la base de données réelle de ZÉNITH. Les données restent dans le dossier data de votre installation.
+
+AVANT LA MISE À JOUR
+1. Fermer ZÉNITH GESTION sur le PC serveur.
+2. Faire une copie complète du dossier actuel, en particulier du dossier data (base SQLite, clé secrète, photos et sauvegardes).
+3. Conserver la sauvegarde dans un autre emplacement.
+
+INSTALLATION
+1. Extraire l'archive V25.2 dans un nouveau dossier.
+2. Remplacer les fichiers de l'application par ceux de cette archive.
+3. NE PAS supprimer ni remplacer le dossier data de l'installation actuelle.
+4. Ouvrir CMD dans le dossier de l'application.
+5. Activer l'environnement Python existant, puis exécuter :
+   pip install -r requirements.txt
+6. Démarrer l'application avec le lanceur habituel.
+
+UTILISATION DES BADGES QR
+1. Se connecter avec le compte TECHNICIEN.
+2. Ouvrir Personnel.
+3. Vérifier que l'employé est actif et affecté à un magasin.
+4. Cliquer sur « Générer / renouveler QR » dans sa ligne.
+5. Imprimer le badge présenté à l'écran et le remettre à l'employé.
+6. Le responsable autorisé ouvre « Scanner QR personnel » et scanne le badge.
+7. Vérifier dans Présences que le nom de l'employé, le type d'événement et le responsable sont enregistrés.
+
+EXPORT DE L'ANNUAIRE
+1. Ouvrir Personnel.
+2. Appliquer les filtres souhaités.
+3. Cliquer sur « Exporter PDF » ou « Exporter Word ».
+4. Vérifier les photos, noms, matricules et magasins avant diffusion.
+
+LIMITES CONNUES
+- Le scan du badge personnel par un responsable nécessite actuellement une connexion au serveur.
+- La page hors ligne conservée est réservée aux responsables et enregistre le pointage du compte connecté ; elle ne scanne pas encore le QR d'un autre employé hors réseau.
+- La synchronisation pair-à-pair entre plusieurs téléphones/PC d'un magasin et la synchronisation complète vers le serveur central restent à développer.
+- Les tests automatisés passent, mais un essai physique avec les appareils, caméras et imprimantes de ZÉNITH reste obligatoire avant la mise en production.

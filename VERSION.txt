@@ -1,0 +1,13 @@
+ZÉNITH GESTION
+Version 25.3 — documents RH/paie illustrés et visa électronique du Gérant général
+Base : ZENITH GESTION V25.2
+Migration additive : aucune table métier existante n’est supprimée ou remplacée.
+Ajouts V25.3 : photos des employés dans le rapport de présence et de préparation de paie à l’écran, en PDF, Word et Excel ; documents imprimables en paysage A3 pour les listes RH/paie ; visa de période authentifié par le mot de passe du compte GERANT_GENERAL ; identité, date/heure et empreinte du rapport validé ; journal d’audit du visa ; le visa devient non valide si les données de présence du rapport changent.
+Limites : le visa électronique constitue une approbation interne authentifiée et auditée dans ZÉNITH ; il ne prétend pas être une signature électronique qualifiée au sens d’une réglementation particulière. Les montants de paie restent à compléter et vérifier. La synchronisation hors ligne pair-à-pair et la synchronisation complète multi-appareils ne sont pas incluses dans cette livraison.
+
+Ajout V25.4 en préparation : éditeur de design des cartes du personnel réservé au TECHNICIEN ; réglages persistants du logo, filigrane, fond, palette, dimensions, orientation et champs affichés ; aperçu recto-verso et impression de l'aperçu. La génération des cartes individuelles avec QR d'accès actif reste à relier à cet éditeur dans une étape suivante.
+
+Version 25.5 — accès multi-appareils et lien public stable (préparation)
+Correction PWA : l'application installée ouvre désormais la vraie racine sécurisée de ZÉNITH GESTION (/), et non la page de pointage hors ligne. Après installation, chaque téléphone arrive sur la connexion et utilise son propre compte. Cache du service worker renouvelé pour propager la correction.
+Architecture confirmée dans le code : une base SQLite centrale unique (ZENITH_DB) ; les comptes sont individuels ; les droits magasin sont calculés depuis le rôle et l'affectation du compte. Les appareils distants doivent atteindre le même serveur public pour partager ces données.
+Limite : aucune synchronisation complète entre plusieurs bases locales n'est incluse. Ne pas démarrer une copie indépendante du serveur dans chaque magasin si l'objectif est une base commune.

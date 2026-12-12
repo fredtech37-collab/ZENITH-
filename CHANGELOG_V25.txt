@@ -1,0 +1,27 @@
+ZÉNITH GESTION — JOURNAL DES MODIFICATIONS V25.0
+Base de départ : V24 fournie dans ZENITH_GESTION_V24.zip
+
+AJOUTS
+- Profil professionnel individuel accessible depuis la navigation.
+- Téléversement de photo JPG/PNG/WEBP (2 Mo maximum), aperçu local avant enregistrement.
+- Photos stockées dans data/employee_photos et servies par une route authentifiée avec cache privé désactivé.
+- Les utilisateurs modifient leurs coordonnées et leur photo ; le technicien peut aussi modifier les informations professionnelles du compte connecté.
+- Annuaire du personnel filtrable par nom/identifiant/matricule, magasin, rôle, fonction et statut.
+- Les gérants sont limités aux employés de leur propre magasin.
+- Migration additive des champs RH ; sauvegarde SQLite cohérente avant la première migration V25.
+- Version de cache PWA actualisée.
+
+CONTRÔLES
+- Compilation Python vérifiée.
+- Suite de tests V24 : 31 réussis ; 1 contrat historique échoue car il attend une ancienne chaîne de code de mise en page PDF A5. Les autres tests passent.
+- Les tests réels navigateur, caméra, impression et appareils doivent être exécutés sur les équipements ZÉNITH.
+
+NON LIVRÉ / À NE PAS CONSIDÉRER COMME TERMINÉ
+- Bases locales autonomes pour chacun des quatre magasins et synchronisation automatique transactionnelle.
+- PostgreSQL central, résolution des conflits, outbox idempotente et réplication multi-sites.
+- Pointage QR avec validation cryptographique renforcée et journaux d'appareil complets.
+- Cartes professionnelles configurables, VISA authentifié, messagerie interne.
+- Exports annuaire avec photos et fiches détaillées des employés.
+- Gestion complète des lots/FEFO et extension hors connexion de toutes les opérations commerciales.
+
+Cette version est une première évolution V25, pas la livraison finale de l'ensemble des 14 axes du cahier des charges.

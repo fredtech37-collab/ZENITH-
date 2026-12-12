@@ -1,0 +1,8 @@
+ZÉNITH GESTION — V25.5
+
+- Corrige le point d'entrée PWA : start_url = / au lieu de /static/offline-launch.html.
+- Une installation sur iPhone/Android ouvre maintenant l'application principale et sa connexion.
+- Renouvelle le cache du service worker afin que les installations existantes récupèrent le correctif.
+- Confirme le modèle de données : un serveur central et un fichier SQLite commun ; les utilisateurs se connectent avec leurs propres identifiants et les rôles/magasins déterminent leur périmètre.
+
+Important : la correction du point d'entrée ne crée pas à elle seule une adresse Internet permanente. Le serveur central doit rester en ligne et être publié sous un nom HTTPS stable. La synchronisation entre plusieurs bases locales distinctes n'est pas prise en charge.

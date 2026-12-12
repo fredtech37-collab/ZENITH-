@@ -1,0 +1,18 @@
+ZÉNITH GESTION — V25.4 — ÉDITEUR DE CARTES DU PERSONNEL
+
+Ajouts :
+- Nouvel éditeur de cartes réservé au rôle TECHNICIEN.
+- Paramétrage du nom d'entreprise et du sous-titre.
+- Import de logo, filigrane et image de fond (PNG/JPG/WEBP, 2 Mo maximum par fichier, validation du contenu image).
+- Couleurs configurables : principale, secondaire, texte, fond et accent.
+- Dimensions personnalisables et orientation portrait/paysage.
+- Activation/désactivation des champs téléphone, magasin, fonction et date d'embauche.
+- Aperçu recto-verso en direct et impression de l'aperçu.
+- Design sauvegardé dans SQLite et journalisé.
+- Migration additive : nouvelle table employee_card_design, aucune suppression de données existantes.
+
+Limites explicites :
+- L'aperçu utilise des données fictives et un motif QR décoratif ; il ne représente pas un QR de pointage valide.
+- La génération/émission des cartes individuelles avec les vraies photos, données et QR actifs doit encore être raccordée au moteur d'émission des QR.
+- Les essais d'impression physique et les formats d'imprimantes cartes ne sont pas certifiés.
+- La synchronisation multi-appareils hors ligne n'est pas incluse dans cette livraison.

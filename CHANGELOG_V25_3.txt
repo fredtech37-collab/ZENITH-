@@ -1,0 +1,28 @@
+ZÉNITH GESTION — V25.3
+
+1. Liste des présences et préparation de la paie
+- La synthèse RH affiche maintenant la photo réelle de chaque employé, son matricule et sa fonction.
+- Les exports PDF, Word et Excel intègrent la photo de chaque employé lorsque son profil contient une photo.
+- Les colonnes de paie sont conservées : salaire de base, primes, retenues, avances et net à payer calculé par formule dans le classeur Excel.
+- Les documents PDF et Word sont structurés comme des documents professionnels à imprimer, en format paysage A3, avec en-tête, période, magasin/périmètre, synthèse, tableaux et pied de page.
+- Le classeur Excel contient une feuille de synthèse illustrée, le détail quotidien, le calendrier de pointage et les instructions de préparation de paie.
+
+2. Visa du Gérant général
+- Ajout d'un visa de période réservé au rôle GERANT_GENERAL.
+- Le Gérant général confirme le visa avec le mot de passe de son compte.
+- Le visa enregistre le nom du signataire, son identifiant, la date/heure, la période, le périmètre des magasins et l'empreinte SHA-256 du contenu RH validé.
+- Le visa apparaît sur les exports PDF, Word et Excel.
+- Si les données du rapport changent après validation, l'empreinte change et l'ancien visa ne s'applique plus à la nouvelle version.
+- Chaque validation est ajoutée au journal d'audit.
+
+3. Conservation et sécurité
+- Ajout d'une table dédiée aux visas, sans remplacement des tables d'utilisateurs ou de présence.
+- Les photos sont lues depuis le dossier privé des photos d'employés et normalisées à l'export.
+- Le visa est une validation interne authentifiée ; ce n'est pas une signature électronique qualifiée ou un certificat légal externe.
+- Les montants de paie restent à compléter et vérifier avant paiement.
+
+4. Vérifications
+- Compilation Python réussie.
+- 46 tests automatisés réussis.
+- Analyse de syntaxe du modèle Jinja réussie.
+- Les tests réels sur le serveur de production, les imprimantes et les appareils de ZÉNITH restent nécessaires.

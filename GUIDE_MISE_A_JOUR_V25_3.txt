@@ -1,0 +1,43 @@
+GUIDE DE MISE À JOUR — ZÉNITH GESTION V25.3
+
+IMPORTANT — SAUVEGARDE
+1. Fermer ZÉNITH GESTION sur le PC serveur.
+2. Copier le dossier complet de l'installation actuelle dans un emplacement de sauvegarde.
+3. Vérifier en particulier le dossier data : base SQLite, secret.key, employee_photos et backups.
+4. Ne jamais supprimer le dossier data lors de cette mise à jour.
+
+INSTALLATION
+1. Extraire l'archive V25.3 dans un nouveau dossier.
+2. Copier les fichiers de l'application de la V25.3 vers le dossier d'installation en conservant le dossier data existant.
+3. Ne pas remplacer ou supprimer la base de données réelle.
+4. Ouvrir CMD dans le dossier de l'application.
+5. Activer l'environnement Python habituel.
+6. Exécuter : pip install -r requirements.txt
+7. Redémarrer ZÉNITH. La nouvelle table de visa est créée automatiquement au démarrage ; les anciennes données de présence sont conservées.
+
+LISTE DES PRÉSENCES / PAIE
+1. Se connecter avec un compte autorisé (Technicien, Direction, RH ou Gérant général).
+2. Ouvrir RH > Rapports de présence.
+3. Choisir la période et le magasin ou tous les magasins.
+4. Vérifier les photos et les données des employés.
+5. Télécharger le PDF, Word ou Excel pour l'impression et le contrôle.
+6. Le fichier Excel comprend les photos, les présences, les heures et les colonnes de préparation de paie. Compléter les montants selon les décisions de la Direction.
+
+VISA DU GÉRANT GÉNÉRAL
+1. Se connecter avec le compte dont le rôle est exactement GERANT_GENERAL.
+2. Ouvrir le rapport de présence de la période et du magasin concernés.
+3. Vérifier les présences, retards, absences et heures.
+4. Dans « Visa électronique du Gérant général », saisir le mot de passe personnel du compte.
+5. Cliquer sur « Apposer le visa électronique ».
+6. Le nom du Gérant général, la date/heure et une référence de validation seront conservés dans ZÉNITH et affichés sur les exports.
+7. Si les données de présence sont modifiées après le visa, la nouvelle version du rapport ne portera plus l'ancien visa : le Gérant général devra la vérifier et la valider à nouveau.
+
+PORTÉE DU VISA
+Le visa atteste l'approbation interne de la version des données de présence et des heures affichées. Il ne valide pas automatiquement les montants de paie saisis ultérieurement dans Excel et ne constitue pas une signature électronique qualifiée ou un certificat légal externe.
+
+LIMITES ET ESSAIS
+- Vérifier que chaque employé possède une photo correcte dans son profil.
+- Tester PDF, Word et Excel avec plusieurs employés et plusieurs photos.
+- Tester le visa avec le compte GERANT_GENERAL, puis vérifier qu'un autre rôle ne peut pas le poser.
+- Tester qu'une modification ultérieure des données invalide l'ancien visa.
+- La synchronisation hors ligne pair-à-pair entre appareils d'un même magasin et vers le serveur central reste un chantier distinct et n'est pas livrée dans cette archive.

@@ -1,0 +1,10 @@
+ZÉNITH GESTION — DIAGNOSTIC
+
+En cas d'erreur interne, le détail technique est écrit dans :
+  logs/application_errors.log
+
+Les erreurs de démarrage et d'initialisation sont écrites dans :
+  logs/server.log
+
+Ces journaux ne doivent pas contenir le mot de passe saisi à la connexion.
+Ne partagez jamais data/secret.key ni data/biometric.key.

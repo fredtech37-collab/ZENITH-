@@ -1,0 +1,21 @@
+GUIDE — ZÉNITH GESTION V25.4 — ÉDITEUR DE CARTES
+
+1. Faites une sauvegarde complète du dossier data avant toute mise à jour.
+2. Décompressez l'archive dans un nouveau dossier, sans écraser votre installation en service.
+3. Réinstallez les dépendances si nécessaire avec : python -m pip install -r requirements.txt
+4. Lancez ZÉNITH. La nouvelle table employee_card_design est créée automatiquement lors de l'initialisation de la base.
+5. Connectez-vous avec le compte TECHNICIEN.
+6. Ouvrez le menu « Éditeur de cartes ».
+7. Configurez le nom, le sous-titre, les couleurs, le logo, le filigrane, le fond, les dimensions, l'orientation et les champs visibles.
+8. Enregistrez le modèle. L'aperçu peut être imprimé depuis le navigateur.
+
+Sécurité et conservation :
+- L'éditeur est réservé au rôle TECHNICIEN et les modifications sont inscrites au journal d'audit.
+- Les images doivent être PNG/JPG/WEBP, valides et limitées à 2 Mo chacune.
+- La migration est additive ; elle ne supprime aucune table métier existante.
+
+LIMITES DE CETTE ÉTAPE :
+- L'aperçu recto-verso est un aperçu de design avec des données d'exemple. Le QR affiché au verso est décoratif et ne permet pas de pointer.
+- L'étape suivante devra relier le modèle à l'émission des cartes réelles : photo de chaque employé, données de son compte, QR individuel actif, téléchargement PDF et impression par lots.
+- Les tests automatisés ne remplacent pas un essai sur l'imprimante physique et sur les cartes PVC utilisées par l'entreprise.
+- Cette version ne réalise pas encore la synchronisation hors ligne multi-appareils.

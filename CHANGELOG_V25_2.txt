@@ -1,0 +1,33 @@
+ZÉNITH GESTION — V25.2
+
+1. QR personnel des employés
+- Chaque employé actif affecté à un magasin peut recevoir un QR personnel émis par le Technicien.
+- Le badge imprimable affiche la photo de profil, le nom, le matricule, la fonction, le magasin et le QR.
+- Le QR précédent est révoqué lors d'une nouvelle émission.
+- Le QR n'est pas un lien public de pointage : il est lu par le scanner authentifié de ZÉNITH.
+
+2. Pointage effectué par les responsables
+- Les employés ne scannent plus le QR du magasin et ne valident plus eux-mêmes leur pointage.
+- Un Technicien, membre de la Direction, RH, Gérant général ou Gérant autorisé scanne le badge de l'employé.
+- ZÉNITH enregistre automatiquement arrivée ou départ et conserve l'identité du responsable, le magasin, l'appareil et l'heure.
+- Un délai anti-double-scan de 90 secondes évite qu'une lecture répétée immédiate transforme accidentellement une arrivée en départ.
+- Un Gérant ne peut scanner que les employés de son propre magasin.
+- Les anciens QR communs et le parcours de pointage personnel par QR magasin sont retirés (HTTP 410) ; les anciennes URL sont conservées avec un message de remplacement.
+
+3. Annuaire professionnel
+- Ajout des exports PDF et Word de l'annuaire filtré.
+- Les documents comprennent les photos de profil réelles, matricule, nom, fonction/rôle, magasin, téléphone, e-mail et statut.
+- Les photos JPG, PNG et WEBP sont normalisées à l'export pour une intégration fiable.
+
+4. Sécurité et conservation
+- Les QR sont stockés sous forme d'empreinte SHA-256 dans la base ; le secret brut n'est pas enregistré.
+- Le renouvellement invalide les anciens badges.
+- Les événements sont inscrits au journal d'audit.
+- Les changements de schéma sont additifs ; les données V24/V25 existantes sont conservées.
+
+Limites connues
+- Cette version n'implémente pas encore la synchronisation hors ligne pair-à-pair entre téléphones/PC d'un même magasin.
+- Le scan du badge d'un employé par un responsable fonctionne lorsque le serveur est joignable ; le scan QR responsable hors connexion n'est pas encore intégré.
+- La page hors ligne conservée est provisoirement réservée aux responsables et permet le pointage du compte connecté, pas encore le pointage hors réseau d'un autre employé.
+- Le fonctionnement hors ligne existant pour le pointage ne signifie pas que ventes, stocks, caisse et transferts sont déjà synchronisés entre appareils.
+- Les tests automatisés du dépôt vérifient les contrats du code ; le test réel avec caméra, téléphone, imprimante, PDF/Word et réseau de plusieurs magasins reste à effectuer sur les appareils de déploiement.

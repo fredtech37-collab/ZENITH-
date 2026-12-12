@@ -1,0 +1,28 @@
+GUIDE V25.5 — ACCÈS DEPUIS LES TÉLÉPHONES
+
+OBJECTIF
+Tous les employés utilisent le même lien HTTPS, depuis leur propre réseau mobile ou Wi-Fi. Chacun se connecte avec son propre identifiant. Les données sont communes parce que toutes les requêtes arrivent sur le même serveur et la même base centrale.
+
+CE QUI EST DÉJÀ PRÉVU DANS LE CODE
+- Une seule base centrale configurée par ZENITH_DB (SQLite par défaut).
+- Comptes individuels dans la table users.
+- Chaque compte possède un rôle et, pour les employés de magasin, une affectation site.
+- Les fonctions de consultation utilisent le périmètre autorisé par le rôle et le magasin.
+- Le manifeste PWA ouvre maintenant / (application principale) au lieu de la page spéciale de pointage hors ligne.
+
+RÈGLE D'EXPLOITATION
+Ne lancez pas une base ZÉNITH indépendante sur chaque téléphone ou chaque magasin. Le serveur central doit être le seul serveur d'écriture pour les données communes. Les téléphones accèdent au serveur via Internet ; ils n'ont pas besoin d'être sur le Wi-Fi du magasin.
+
+LIEN PERMANENT
+Le lien permanent doit être fourni par un service de publication HTTPS avec nom stable. Le tunnel Cloudflare Quick Tunnel actuel crée un sous-domaine trycloudflare.com temporaire et change potentiellement à chaque lancement : ne le diffusez pas comme lien permanent. Un tunnel nommé Cloudflare exige un domaine géré par Cloudflare. Les offres gratuites de tunnels tiers peuvent imposer des quotas ou une page intermédiaire ; vérifier les conditions avant usage commercial.
+
+DISPONIBILITÉ ET DONNÉES
+- Si le PC/serveur central s'éteint ou perd Internet, l'accès distant s'arrête jusqu'à son retour.
+- Sauvegarder régulièrement le dossier data/ (base, clé secrète et sauvegardes) et static/uploads/.
+- Ne pas déplacer le fichier SQLite vers un hébergement à plusieurs instances sans adapter l'architecture et les transactions.
+- L'accès hors ligne complet et la synchronisation automatique de plusieurs bases locales ne sont pas inclus.
+
+INSTALLATION SUR TÉLÉPHONE
+iPhone : ouvrir le lien dans Safari > Partager > Sur l'écran d'accueil.
+Android : ouvrir le lien dans Chrome > Installer l'application / Ajouter à l'écran d'accueil.
+Après installation, ouvrir ZÉNITH, saisir son compte individuel. Il n'est pas nécessaire de réenvoyer le lien à chaque lancement.
